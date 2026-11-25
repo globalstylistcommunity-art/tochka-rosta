@@ -103,7 +103,9 @@ $('#form').addEventListener('submit', async e => {
   if (SHEET_URL) {
     try {
       await fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ sid, action: 'preorder', name, email: mail, phone: tel, tg: '', stage, consent: 'да', source: 'Анкета предзаписи' + (utm ? ' · ' + utm : ''), status: 'Предзапись' }) });
+        body: JSON.stringify({ sid, eid: '', campaign: '', action: 'preorder', name, email: mail, phone: tel, tg: '', consent: 'да', result: '', title: '',
+          source: 'Анкета предзаписи' + (utm ? ' · ' + utm : ''), status: 'Предзапись', event: 'preorder_submit', stage,
+          cols: { 'Предзапись': '@now', 'Предзапись: имя': name, 'Предзапись: e-mail': mail, 'Предзапись: телефон': tel, 'Стаж': stage, 'Согласие на рассылку': 'да', 'Источник': 'Анкета предзаписи' } }) });
     } catch (err) {}
   }
   $('#form').innerHTML = '<div class="done"><b>Спасибо!</b><p>Анкета отправлена.</p></div>';
