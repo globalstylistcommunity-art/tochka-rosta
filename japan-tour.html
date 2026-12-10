@@ -117,14 +117,6 @@ textarea{min-height:110px;resize:vertical}
       </div>
     </fieldset>
 
-    <fieldset>
-      <legend>Когда вам было бы удобнее поехать?</legend>
-      <div class="chips" data-name="when" data-one>
-        <label><input type="radio" name="when" value="Весна — сезон сакуры"><span>Весна — сакура</span></label>
-        <label><input type="radio" name="when" value="Осень — красные клёны"><span>Осень — красные клёны</span></label>
-        <label><input type="radio" name="when" value="Не важно"><span>Не важно</span></label>
-      </div>
-    </fieldset>
 
     <fieldset>
       <legend>С кем планируете поехать?</legend>
@@ -175,7 +167,7 @@ textarea{min-height:110px;resize:vertical}
   $('#f').addEventListener('submit', e => {
     e.preventDefault();
     const d = { type:'tour', name:val('#name'), city:val('#city'), phone:val('#phone'), email:val('#email'), msgr:val('#msgr'),
-      who:one('who'), been:one('been'), interest:many('interest'), when:one('when'), with:one('with'), note:val('#note'),
+      who:one('who'), been:one('been'), interest:many('interest'), with:one('with'), note:val('#note'),
       agree:$('#agree').checked, utm, page:location.href.split('?')[0] };
     const fail = (msg, el) => { $('#err').hidden = false; $('#err').textContent = msg; if (el) { el.classList.add('bad'); el.focus(); } };
     if (!d.name) return fail('Укажите, пожалуйста, имя и фамилию.', $('#name'));
